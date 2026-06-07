@@ -143,7 +143,7 @@ public:
         cloudHandler(msg);
       };
     subLaserCloud = create_subscription<sensor_msgs::msg::PointCloud2>(
-      pointCloudTopic, 5, lc_callback);
+      pointCloudTopic, rclcpp::SensorDataQoS(), lc_callback);
 
     pubExtractedCloud = create_publisher<sensor_msgs::msg::PointCloud2>("cloud_deskewed", 2000);
 

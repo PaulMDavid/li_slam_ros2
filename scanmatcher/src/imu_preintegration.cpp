@@ -134,7 +134,7 @@ public:
     subImu = create_subscription<sensor_msgs::msg::Imu>(
       imuTopic, rclcpp::SensorDataQoS(), imu_callback);
     subOdometry = create_subscription<nav_msgs::msg::Odometry>(
-      "odometry", 5, odom_callback);
+      "odometry", rclcpp::SensorDataQoS(), odom_callback);
 
     pubImuOdometry = create_publisher<nav_msgs::msg::Odometry>(odomTopic, 2000);
     pubImuPath = create_publisher<nav_msgs::msg::Path>("imu_path", 1);
