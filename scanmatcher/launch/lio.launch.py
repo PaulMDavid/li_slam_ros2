@@ -29,12 +29,6 @@ def generate_launch_description():
         output='screen'
         )
 
-    tf = launch_ros.actions.Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        arguments=['0','0','0','0','0','0','1','base_link','velodyne']
-        )
-
     imu_pre = launch_ros.actions.Node(
         package='scanmatcher',
         executable='imu_preintegration',
@@ -57,7 +51,6 @@ def generate_launch_description():
             default_value=mapping_param_dir,
             description='Full path to mapping parameter file to load'),
         mapping,
-        tf,
         imu_pre,
         img_pro,
         graphbasedslam,

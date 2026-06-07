@@ -1,12 +1,12 @@
 /**:
     ros__parameters:
       # LiDAR setting
-      pointCloudTopic: "points_raw"
-      sensor: velodyne    # lidar sensor type, 'velodyne' or 'ouster' or 'livox'
-      N_SCAN: 16          # number of lidar channel (i.e., Velodyne/Ouster: 16, 32, 64, 128, Livox Horizon: 6)
-      Horizon_SCAN: 1800  # lidar horizontal resolution (Velodyne:1800, Ouster:512,1024,2048, Livox Horizon: 4000)
+      pointCloudTopic: "ouster/points"  # point cloud topic
+      sensor: ouster    # lidar sensor type, 'velodyne' or 'ouster' or 'livox'
+      N_SCAN: 128         # number of lidar channel (i.e., Velodyne/Ouster: 16, 32, 64, 128, Livox Horizon: 6)
+      Horizon_SCAN: 1024  # lidar horizontal resolution (Velodyne:1800, Ouster:512,1024,2048, Livox Horizon: 4000)
       # IMU setting
-      imuTopic: "imu_raw"
+      imuTopic: "ouster/imu"  # IMU topic
       imuAccNoise: 3.9939570888238808e-03
       imuGyrNoise: 1.5636343949698187e-03
       imuAccBiasN: 6.4356659353532566e-05
@@ -23,7 +23,7 @@
 scan_matcher:
     ros__parameters:
       global_frame_id: "map"
-      robot_frame_id: "base_link"
+      robot_frame_id: "chassis_link"
       registration_method: "NDT"
       ndt_resolution: 2.0
       ndt_num_threads: 0
