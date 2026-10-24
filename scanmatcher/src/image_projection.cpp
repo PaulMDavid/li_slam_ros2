@@ -59,7 +59,7 @@ struct OusterPointXYZIRT {
     float intensity;
     uint32_t t;
     uint16_t reflectivity;
-    uint8_t ring;
+    uint16_t ring;
     uint16_t noise;
     uint32_t range;
     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
@@ -67,7 +67,7 @@ struct OusterPointXYZIRT {
 POINT_CLOUD_REGISTER_POINT_STRUCT(OusterPointXYZIRT,
     (float, x, x) (float, y, y) (float, z, z) (float, intensity, intensity)
     (uint32_t, t, t) (uint16_t, reflectivity, reflectivity)
-    (uint8_t, ring, ring) (uint16_t, noise, noise) (uint32_t, range, range)
+    (uint16_t, ring, ring) (uint16_t, noise, noise) (uint32_t, range, range)
 )
 
 const int queueLength = 500;
@@ -143,7 +143,7 @@ public:
         cloudHandler(msg);
       };
     subLaserCloud = create_subscription<sensor_msgs::msg::PointCloud2>(
-      pointCloudTopic, 5, lc_callback);
+      pointCloudTopic, rclcpp::SensorDataQoS(), lc_callback);
 
     pubExtractedCloud = create_publisher<sensor_msgs::msg::PointCloud2>("cloud_deskewed", 2000);
 
@@ -705,22 +705,5 @@ public:
 
 };
 
-int main(int argc, char ** argv)
-{
-  rclcpp::init(argc, argv);
-  rclcpp::NodeOptions options;
-  options.use_intra_process_comms(true);
-  rclcpp::executors::SingleThreadedExecutor exec;
-
-  auto ip = std::make_shared<ImageProjection>(options);
-  exec.add_node(ip);
-
-  std::cout << "\033[1;32m----> ImageProjection Started.\033[0m" << std::endl;
-
-  exec.spin();
-  rclcpp::shutdown();
-
-  return 0;
-
-  return 0;
-}
+#include <rclcpp_components/register_node_macro.hpp>
+RCLCPP_COMPONENTS_REGISTER_NODE(ImageProjection)

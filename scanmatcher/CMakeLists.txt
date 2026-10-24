@@ -135,53 +135,58 @@ install(TARGETS
 )
 
 if(GTSAM_FOUND)
-  add_executable(imu_preintegration src/imu_preintegration.cpp)
-  target_link_libraries(imu_preintegration 
-  gtsam
-  ${GTSAM_LIBRARIES}
-  ${PCL_LIBRARIES})
-  ament_target_dependencies(imu_preintegration
-    rclcpp 
-    rclcpp_components 
-    tf2_ros 
-    tf2_geometry_msgs 
-    tf2_sensor_msgs 
-    tf2_eigen 
-    geometry_msgs 
+  add_library(imu_preintegration_component SHARED src/imu_preintegration.cpp)
+  target_link_libraries(imu_preintegration_component
+    gtsam
+    ${GTSAM_LIBRARIES}
+    ${OpenCV_LIBRARIES}
+    ${PCL_LIBRARIES})
+  ament_target_dependencies(imu_preintegration_component
+    rclcpp
+    rclcpp_components
+    tf2_ros
+    tf2_geometry_msgs
+    tf2_sensor_msgs
+    tf2_eigen
+    geometry_msgs
     sensor_msgs
     nav_msgs
     pcl_conversions
     pcl_msgs
-    #GTSAM
   )
-  add_executable(image_projection src/image_projection.cpp)
-  ament_target_dependencies(image_projection
-    rclcpp 
-    rclcpp_components 
-    tf2_ros 
-    tf2_geometry_msgs 
-    tf2_sensor_msgs 
-    tf2_eigen 
-    geometry_msgs 
+  rclcpp_components_register_node(imu_preintegration_component
+    PLUGIN "IMUPreintegration"
+    EXECUTABLE imu_preintegration)
+
+  add_library(image_projection_component SHARED src/image_projection.cpp)
+  target_link_libraries(image_projection_component
+    ${OpenCV_LIBRARIES}
+    ${PCL_LIBRARIES})
+  ament_target_dependencies(image_projection_component
+    rclcpp
+    rclcpp_components
+    tf2_ros
+    tf2_geometry_msgs
+    tf2_sensor_msgs
+    tf2_eigen
+    geometry_msgs
     sensor_msgs
     nav_msgs
-    pcl_msgs
     pcl_conversions
-    #liosam_msgs
+    pcl_msgs
     PCL
     OpenCV
   )
-  target_link_libraries(imu_preintegration 
-  ${OpenCV_LIBRARIES} 
-  ${PCL_LIBRARIES})
+  rclcpp_components_register_node(image_projection_component
+    PLUGIN "ImageProjection"
+    EXECUTABLE image_projection)
 
-  install(TARGETS 
-    imu_preintegration 
-    DESTINATION lib/${PROJECT_NAME}
-  )
-  install(TARGETS 
-    image_projection
-    DESTINATION lib/${PROJECT_NAME}
+  install(TARGETS
+    imu_preintegration_component
+    image_projection_component
+    ARCHIVE DESTINATION lib
+    LIBRARY DESTINATION lib
+    RUNTIME DESTINATION bin
   )
 endif()
 

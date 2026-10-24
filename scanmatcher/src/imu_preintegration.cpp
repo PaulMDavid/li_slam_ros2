@@ -134,7 +134,7 @@ public:
     subImu = create_subscription<sensor_msgs::msg::Imu>(
       imuTopic, rclcpp::SensorDataQoS(), imu_callback);
     subOdometry = create_subscription<nav_msgs::msg::Odometry>(
-      "odometry", 5, odom_callback);
+      "odometry", rclcpp::SensorDataQoS(), odom_callback);
 
     pubImuOdometry = create_publisher<nav_msgs::msg::Odometry>(odomTopic, 2000);
     pubImuPath = create_publisher<nav_msgs::msg::Path>("imu_path", 1);
@@ -526,21 +526,5 @@ public:
 
 };
 
-
-int main(int argc, char ** argv)
-{
-  rclcpp::init(argc, argv);
-  rclcpp::NodeOptions options;
-  options.use_intra_process_comms(true);
-  rclcpp::executors::SingleThreadedExecutor exec;
-
-  auto imu_pre = std::make_shared<IMUPreintegration>(options);
-  exec.add_node(imu_pre);
-
-  cout << "\033[1;32m----> IMU Preintegration Started.\033[0m" << endl;
-
-  exec.spin();
-  rclcpp::shutdown();
-
-  return 0;
-}
+#include <rclcpp_components/register_node_macro.hpp>
+RCLCPP_COMPONENTS_REGISTER_NODE(IMUPreintegration)
